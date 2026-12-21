@@ -379,11 +379,9 @@ class OidcAuthFlowAuthMode implements AuthModeInterface, HttpTimeoutsAwareInterf
         $httpCode = \curl_getinfo($ch, CURLINFO_HTTP_CODE);
         if (\curl_errno($ch) !== 0) {
             $err = \sprintf('Identity curl error: (%s) %s', \curl_errno($ch), \curl_error($ch));
-            \curl_close($ch);
             throw new DiadocApiException($err, \curl_errno($ch));
         }
 
-        \curl_close($ch);
         if ($response === false) {
             throw new DiadocApiException('Identity token request failed', 0);
         }

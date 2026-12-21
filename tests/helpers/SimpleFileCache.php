@@ -62,6 +62,6 @@ class SimpleFileCache
 
     private function pathForKey(string $key): string
     {
-        return $this->cacheDirectory . DIRECTORY_SEPARATOR . md5($key) . '.cache';
+        return $this->cacheDirectory . DIRECTORY_SEPARATOR . hash('sha256', $key) . '.cache';
     }
 }

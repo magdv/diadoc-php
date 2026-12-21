@@ -6,6 +6,8 @@ namespace MagDv\Diadoc\Auth;
 
 /**
  * Результат одного опроса POST /connect/token (grant_type=device_code).
+ *
+ * @psalm-api
  */
 final readonly class DeviceFlowPollResult
 {

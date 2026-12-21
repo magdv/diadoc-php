@@ -118,8 +118,19 @@ class AuthenticateV3AuthMode implements AuthModeInterface, HttpTimeoutsAwareInte
 
     public function handleUnauthorized(): bool
     {
-        // В legacy-режиме нет refresh-токена — повторять запрос не нужно.
-        return false;
+        // В legacy-режиме нет refresh-токена: ddauth-токен может быть отозван
+        // Диадоком раньше истечения TTL кеша. Сбрасываем его и перелогиниваемся,
+        // чтобы DiadocApi повторил запрос с новым токеном.
+        $this->token = null;
+        $this->forgetCachedToken();
+
+        if (! $this->canAuthenticate()) {
+            return false;
+        }
+
+        $this->authenticate();
+
+        return true;
     }
 
     public function setToken(?string $token): void
@@ -197,11 +208,9 @@ class AuthenticateV3AuthMode implements AuthModeInterface, HttpTimeoutsAwareInte
         $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         if (curl_errno($ch) !== 0) {
             $err = sprintf('Authenticate curl error: (%s) %s', curl_errno($ch), curl_error($ch));
-            curl_close($ch);
             throw new Exception($err);
         }
 
-        curl_close($ch);
         if ($response === false || $httpCode !== 200) {
             throw new Exception(sprintf('Authenticate error http code: (%s) %s', $httpCode, $response));
         }

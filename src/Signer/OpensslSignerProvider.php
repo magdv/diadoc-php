@@ -97,8 +97,17 @@ final readonly class OpensslSignerProvider implements SignerProviderInterface
     public function checkSign(string $data, string $sign): bool
     {
         $file = tmpfile();
+        if ($file === false) {
+            throw new SignerProviderException('Не удалось создать временный файл для проверки подписи', 500);
+        }
+
         $metaDatas = stream_get_meta_data($file);
-        $tmpFilename = $metaDatas['uri'];
+        $tmpFilename = $metaDatas['uri'] ?? null;
+        if ($tmpFilename === null || $tmpFilename === '') {
+            fclose($file);
+            throw new SignerProviderException('Не удалось получить путь к временному файлу для проверки подписи', 500);
+        }
+
         fwrite($file, $data);
 
         $process = $this->getOpensslProcess(

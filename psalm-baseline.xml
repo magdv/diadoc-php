@@ -1,20 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.0.3@8f2ac04d0ab5ed1d3cbe6e252b0f7232bc031aaf">
+<files psalm-version="7.21.0@1a665f0114bd40cf12ad57a1a82066549d92f1b6">
   <file src="src/Auth/AuthenticateV3AuthMode.php">
     <ClassMustBeFinal>
       <code><![CDATA[AuthenticateV3AuthMode]]></code>
     </ClassMustBeFinal>
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function buildRequestHeaders(?string $contentType, string $method, bool $forAuthenticateCall): array]]></code>
-      <code><![CDATA[public function ensureAuthorized(): void]]></code>
-      <code><![CDATA[public function getMode(): string]]></code>
-      <code><![CDATA[public function getToken(): ?string]]></code>
-      <code><![CDATA[public function handleUnauthorized(): bool]]></code>
-      <code><![CDATA[public function setToken(?string $token): void]]></code>
-    </MissingOverrideAttribute>
     <PossiblyFalseArgument>
-      <code><![CDATA[$ch]]></code>
-      <code><![CDATA[$ch]]></code>
       <code><![CDATA[$ch]]></code>
       <code><![CDATA[$ch]]></code>
       <code><![CDATA[$ch]]></code>
@@ -41,32 +31,11 @@
       <code><![CDATA[curl_setopt($ch, CURLOPT_HTTPHEADER, $this->buildRequestHeaders('application/x-protobuf', 'POST', true))]]></code>
     </TaintedHeader>
   </file>
-  <file src="src/Auth/DeviceFlowPollResult.php">
-    <UnusedClass>
-      <code><![CDATA[DeviceFlowPollResult]]></code>
-    </UnusedClass>
-  </file>
-  <file src="src/Auth/DeviceFlowStart.php">
-    <UnusedClass>
-      <code><![CDATA[DeviceFlowStart]]></code>
-    </UnusedClass>
-  </file>
   <file src="src/Auth/OidcAuthFlowAuthMode.php">
     <ClassMustBeFinal>
       <code><![CDATA[OidcAuthFlowAuthMode]]></code>
     </ClassMustBeFinal>
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function buildRequestHeaders(?string $contentType, string $method, bool $forAuthenticateCall): array]]></code>
-      <code><![CDATA[public function ensureAuthorized(): void]]></code>
-      <code><![CDATA[public function getMode(): string]]></code>
-      <code><![CDATA[public function getToken(): ?string]]></code>
-      <code><![CDATA[public function handleUnauthorized(): bool]]></code>
-      <code><![CDATA[public function setToken(?string $token): void]]></code>
-    </MissingOverrideAttribute>
     <PossiblyFalseArgument>
-      <code><![CDATA[$ch]]></code>
-      <code><![CDATA[$ch]]></code>
-      <code><![CDATA[$ch]]></code>
       <code><![CDATA[$ch]]></code>
       <code><![CDATA[$ch]]></code>
       <code><![CDATA[$ch]]></code>
@@ -89,21 +58,7 @@
     </RiskyTruthyFalsyComparison>
   </file>
   <file src="src/Auth/OidcDeviceFlowAuthMode.php">
-    <ClassMustBeFinal>
-      <code><![CDATA[OidcDeviceFlowAuthMode]]></code>
-    </ClassMustBeFinal>
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function buildRequestHeaders(?string $contentType, string $method, bool $forAuthenticateCall): array]]></code>
-      <code><![CDATA[public function ensureAuthorized(): void]]></code>
-      <code><![CDATA[public function getMode(): string]]></code>
-      <code><![CDATA[public function getToken(): ?string]]></code>
-      <code><![CDATA[public function handleUnauthorized(): bool]]></code>
-      <code><![CDATA[public function setToken(?string $token): void]]></code>
-    </MissingOverrideAttribute>
     <PossiblyFalseArgument>
-      <code><![CDATA[$ch]]></code>
-      <code><![CDATA[$ch]]></code>
-      <code><![CDATA[$ch]]></code>
       <code><![CDATA[$ch]]></code>
       <code><![CDATA[$ch]]></code>
       <code><![CDATA[$ch]]></code>
@@ -128,9 +83,6 @@
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[$contentType]]></code>
     </RiskyTruthyFalsyComparison>
-    <UnusedClass>
-      <code><![CDATA[OidcDeviceFlowAuthMode]]></code>
-    </UnusedClass>
   </file>
   <file src="src/BoxApi.php">
     <InvalidArgument>
@@ -185,8 +137,6 @@
       <code><![CDATA[string]]></code>
     </InvalidReturnType>
     <PossiblyFalseArgument>
-      <code><![CDATA[$ch]]></code>
-      <code><![CDATA[$ch]]></code>
       <code><![CDATA[$ch]]></code>
       <code><![CDATA[$ch]]></code>
       <code><![CDATA[$ch]]></code>
@@ -297,9 +247,6 @@
     <ClassMustBeFinal>
       <code><![CDATA[StdoutHttpLogger]]></code>
     </ClassMustBeFinal>
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function log(HttpLogDto $httpLogDto): void]]></code>
-    </MissingOverrideAttribute>
   </file>
   <file src="src/OrganizationApi.php">
     <InvalidArgument>
@@ -357,17 +304,6 @@
       <code><![CDATA[$buffer]]></code>
       <code><![CDATA[$type]]></code>
     </MissingClosureParamType>
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function checkSign(string $data, string $sign): bool]]></code>
-      <code><![CDATA[public function decrypt(string $encryptedData): string]]></code>
-      <code><![CDATA[public function encrypt(string $plainData): string]]></code>
-      <code><![CDATA[public function sign(string $data): string]]></code>
-    </MissingOverrideAttribute>
-    <PossiblyFalseArgument>
-      <code><![CDATA[$file]]></code>
-      <code><![CDATA[$file]]></code>
-      <code><![CDATA[$file]]></code>
-    </PossiblyFalseArgument>
     <PossiblyInvalidArgument>
       <code><![CDATA[$throwable->getCode()]]></code>
     </PossiblyInvalidArgument>
@@ -384,26 +320,14 @@
     <ClassMustBeFinal>
       <code><![CDATA[CouteragentsTest]]></code>
     </ClassMustBeFinal>
-    <InvalidArgument>
-      <code><![CDATA[0]]></code>
-      <code><![CDATA[0]]></code>
-    </InvalidArgument>
     <PossiblyFalseArgument>
       <code><![CDATA[getenv(ConfigNames::ORG_ID)]]></code>
       <code><![CDATA[getenv(ConfigNames::ORG_ID)]]></code>
       <code><![CDATA[getenv(ConfigNames::ORG_ID)]]></code>
     </PossiblyFalseArgument>
-    <PossiblyNullReference>
-      <code><![CDATA[getCurrentStatus]]></code>
-    </PossiblyNullReference>
     <RedundantConditionGivenDocblockType>
       <code><![CDATA[$org]]></code>
     </RedundantConditionGivenDocblockType>
-    <TooManyTemplateParams>
-      <code><![CDATA[$contragents->getCounteragents()]]></code>
-      <code><![CDATA[$contragents->getCounteragents()]]></code>
-      <code><![CDATA[$contragents->getCounteragents()]]></code>
-    </TooManyTemplateParams>
     <UnusedVariable>
       <code><![CDATA[$ddd]]></code>
       <code><![CDATA[$result]]></code>
@@ -416,9 +340,6 @@
     <PossiblyFalseArgument>
       <code><![CDATA[getenv(ConfigNames::FROM_BOX_ID)]]></code>
     </PossiblyFalseArgument>
-    <TooManyTemplateParams>
-      <code><![CDATA[$response->getDocumentTypes()]]></code>
-    </TooManyTemplateParams>
   </file>
   <file src="tests/Unit/GetEntityContentTest.php">
     <ClassMustBeFinal>
@@ -429,18 +350,11 @@
       <code><![CDATA[getenv(ConfigNames::FROM_BOX_ID)]]></code>
       <code><![CDATA[getenv(ConfigNames::TO_BOX_ID)]]></code>
     </PossiblyFalseArgument>
-    <TooManyTemplateParams>
-      <code><![CDATA[$message->getEntities()]]></code>
-    </TooManyTemplateParams>
   </file>
   <file src="tests/Unit/GetMyOrganizationsTest.php">
     <ClassMustBeFinal>
       <code><![CDATA[GetMyOrganizationsTest]]></code>
     </ClassMustBeFinal>
-    <TooManyTemplateParams>
-      <code><![CDATA[$organizations->getOrganizations()]]></code>
-      <code><![CDATA[$organizations->getOrganizations()]]></code>
-    </TooManyTemplateParams>
   </file>
   <file src="tests/Unit/GetNewEventsTest.php">
     <ClassMustBeFinal>
@@ -456,13 +370,6 @@
     <PossiblyNullReference>
       <code><![CDATA[getTimestampTicks]]></code>
     </PossiblyNullReference>
-    <TooManyTemplateParams>
-      <code><![CDATA[$events->getEvents()]]></code>
-      <code><![CDATA[$events->getEvents()]]></code>
-      <code><![CDATA[$firstPage->getEvents()]]></code>
-      <code><![CDATA[$firstPage->getEvents()]]></code>
-      <code><![CDATA[$secondPage->getEvents()]]></code>
-    </TooManyTemplateParams>
   </file>
   <file src="tests/Unit/HttpLoggerTest.php">
     <ClassMustBeFinal>
@@ -473,25 +380,11 @@
     <ClassMustBeFinal>
       <code><![CDATA[MessageTest]]></code>
     </ClassMustBeFinal>
-    <InvalidArgument>
-      <code><![CDATA[0]]></code>
-    </InvalidArgument>
     <PossiblyFalseArgument>
       <code><![CDATA[$xml]]></code>
       <code><![CDATA[getenv(ConfigNames::FROM_BOX_ID)]]></code>
       <code><![CDATA[getenv(ConfigNames::TO_BOX_ID)]]></code>
     </PossiblyFalseArgument>
-    <PossiblyNullReference>
-      <code><![CDATA[getEntityId]]></code>
-    </PossiblyNullReference>
-    <TooManyTemplateParams>
-      <code><![CDATA[$flowResponse->getDocuments()]]></code>
-      <code><![CDATA[$messageV6Response->getEntities()]]></code>
-      <code><![CDATA[$response->getEntities()]]></code>
-    </TooManyTemplateParams>
-    <UnnecessaryVarAnnotation>
-      <code><![CDATA[Message]]></code>
-    </UnnecessaryVarAnnotation>
     <UnusedVariable>
       <code><![CDATA[$entityId]]></code>
       <code><![CDATA[$entityId]]></code>
@@ -519,9 +412,6 @@
     </ClassMustBeFinal>
   </file>
   <file src="tests/base/BaseTest.php">
-    <MissingOverrideAttribute>
-      <code><![CDATA[public static function setUpBeforeClass(): void]]></code>
-    </MissingOverrideAttribute>
     <PossiblyFalseIterator>
       <code><![CDATA[$params]]></code>
     </PossiblyFalseIterator>
@@ -530,9 +420,6 @@
     <ClassMustBeFinal>
       <code><![CDATA[MemoryHttpLogger]]></code>
     </ClassMustBeFinal>
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function log(HttpLogDto $httpLogDto): void]]></code>
-    </MissingOverrideAttribute>
   </file>
   <file src="tests/enums/ConfigNames.php">
     <ClassMustBeFinal>
