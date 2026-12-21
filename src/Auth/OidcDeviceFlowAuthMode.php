@@ -23,6 +23,8 @@ use Psr\SimpleCache\CacheInterface;
  *
  * При переданном кеше ({@see \Psr\SimpleCache\CacheInterface}) режим сам
  * восстанавливает OAuth-сессию в auth() и сохраняет её при каждом обновлении токенов.
+ *
+ * @psalm-api
  */
 class OidcDeviceFlowAuthMode implements AuthModeInterface, HttpTimeoutsAwareInterface
 {
@@ -538,11 +540,9 @@ class OidcDeviceFlowAuthMode implements AuthModeInterface, HttpTimeoutsAwareInte
         $httpCode = \curl_getinfo($ch, CURLINFO_HTTP_CODE);
         if (\curl_errno($ch) !== 0) {
             $err = \sprintf('Identity curl error: (%s) %s', \curl_errno($ch), \curl_error($ch));
-            \curl_close($ch);
             throw new DiadocApiException($err, \curl_errno($ch));
         }
 
-        \curl_close($ch);
         if ($response === false) {
             throw new DiadocApiException('Identity token request failed', 0);
         }

@@ -8,6 +8,8 @@ namespace MagDv\Diadoc\Auth;
  * Результат запроса POST /connect/deviceauthorization (начало Device Flow).
  *
  * @see https://developer.kontur.ru/Docs/diadoc-api/authentication.html
+ *
+ * @psalm-api
  */
 final readonly class DeviceFlowStart
 {

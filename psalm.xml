@@ -17,6 +17,25 @@
     <issueHandlers>
         <LessSpecificReturnType errorLevel="info" />
 
+        <!-- #[\Override] доступен только с PHP 8.3, пакет поддерживает PHP >= 8.2 -->
+        <MissingOverrideAttribute errorLevel="suppress" />
+
+        <!--
+            Библиотека HTTP-клиента: адрес сервиса (serviceUrl / identityBaseUrl) намеренно
+            задаёт вызывающий код, поэтому запрос по нему — не SSRF.
+        -->
+        <TaintedSSRF>
+            <errorLevel type="suppress">
+                <file name="src/DiadocApi.php" />
+                <file name="src/Auth/OidcAuthFlowAuthMode.php" />
+            </errorLevel>
+        </TaintedSSRF>
+        <TaintedFile>
+            <errorLevel type="suppress">
+                <file name="src/DiadocApi.php" />
+                <file name="src/Auth/OidcAuthFlowAuthMode.php" />
+            </errorLevel>
+        </TaintedFile>
 
         <!-- PHPUnit -->
         <PropertyNotSetInConstructor>

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Test\Unit;
 
 use DateTime;
-use Diadoc\Proto\Events\BoxEvent;
 use Diadoc\Proto\Events\BoxEventList;
 use MagDv\Diadoc\Helper\DateHelper;
 use Test\base\BaseTest;
@@ -45,7 +44,6 @@ class GetNewEventsTest extends BaseTest
 
         $firstPageKeys = [];
         $lastIndexKey = null;
-        /** @var BoxEvent $event */
         foreach ($firstPage->getEvents() as $event) {
             self::assertNotEmpty($event->getIndexKey());
             $firstPageKeys[] = $event->getIndexKey();
@@ -58,7 +56,6 @@ class GetNewEventsTest extends BaseTest
 
         self::assertInstanceOf(BoxEventList::class, $secondPage);
 
-        /** @var BoxEvent $nextEvent */
         foreach ($secondPage->getEvents() as $nextEvent) {
             self::assertNotEmpty($nextEvent->getIndexKey());
             self::assertNotContains(
@@ -87,7 +84,6 @@ class GetNewEventsTest extends BaseTest
 
         self::assertInstanceOf(BoxEventList::class, $events);
 
-        /** @var BoxEvent $event */
         foreach ($events->getEvents() as $event) {
             if (!$event->hasMessage()) {
                 continue;

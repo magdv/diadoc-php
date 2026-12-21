@@ -12,7 +12,7 @@ use MagDv\Diadoc\Entities\Http\HttpTimeouts;
 use MagDv\Diadoc\Interfaces\HttpTimeoutsAwareInterface;
 use Test\base\BaseTest;
 
-class HttpTimeoutsTest extends BaseTest
+final class HttpTimeoutsTest extends BaseTest
 {
     protected function setUp(): void
     {
@@ -200,7 +200,6 @@ class HttpTimeoutsTest extends BaseTest
     private function extractAuthMode(DiadocApi $api): object
     {
         $property = new \ReflectionProperty(DiadocApi::class, 'authMode');
-        $property->setAccessible(true);
 
         $authMode = $property->getValue($api);
         self::assertIsObject($authMode);

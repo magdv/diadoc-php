@@ -420,7 +420,6 @@ class DiadocApi
             \curl_setopt($ch, CURLOPT_POSTFIELDS, \is_array($postData) ? \http_build_query($postData) : $postData);
         } elseif ($method === self::METHOD_GET) {
             \curl_setopt($ch, CURLOPT_HTTPGET, 1);
-            \curl_setopt($ch, CURLOPT_BINARYTRANSFER, 1);
         }
 
         if ($this->debugRequest) {
@@ -445,8 +444,6 @@ class DiadocApi
 
             throw new DiadocApiException($message, $httpCode);
         }
-
-        \curl_close($ch);
 
         if ($response === false) {
             throw new DiadocApiException('Diadoc request error false returned');
